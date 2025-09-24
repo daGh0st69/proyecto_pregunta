@@ -1,0 +1,20 @@
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="row">
+                    <span>{{pregunta.text}}</span>
+            </div>
+            <div class="row">
+                    @for(respuesta of pregunta.opcionesRespuesta;
+                    track respuesta; let index = $index){
+                        <div [class]="'col-md-'+(12/pregunta.opcionesRespuesta.length)">
+                            <button class="btn btn-primary w-100" 
+                            (click)="getSeleccionarRespuesta(index)">
+                                {{respuesta}}
+                            </button>
+                        </div>
+                    }
+            </div>
+        </div>
+    </div>
+</div>
